@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "Long Chat Optimizer",
+  "version": "1.0.0",
+  "description": "Hide older ChatGPT conversation sections and keep only the last N visible.",
+  "permissions": ["storage", "tabs"],
+  "icons": {
+    "16": "assets/image.png",
+    "32": "assets/image.png",
+    "48": "assets/image.png",
+    "128": "assets/image.png"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Long Chat Optimizer Settings",
+    "default_icon": {
+      "16": "assets/image.png",
+      "32": "assets/image.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chat.openai.com/*",
+        "https://chatgpt.com/*"
+      ],
+      "js": ["scripts/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

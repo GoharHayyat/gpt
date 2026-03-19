@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Long Chat Optimizer Settings</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        margin: 0;
+        width: 300px;
+        background: #f6f8fb;
+        color: #1f2937;
+      }
+
+      .container {
+        padding: 14px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #d9e0eb;
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 16px;
+        margin: 0;
+        color: #111827;
+      }
+
+      .subtitle {
+        margin: 5px 0 12px;
+        font-size: 12px;
+        color: #4b5563;
+      }
+
+      label {
+        display: block;
+        font-size: 12px;
+        margin-bottom: 6px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 12px;
+        padding: 7px 8px;
+        border: 1px solid #e3e8f0;
+        border-radius: 8px;
+        background: #fafcff;
+      }
+
+      .toggle-row label {
+        margin: 0;
+        font-size: 12px;
+        color: #1f2937;
+      }
+
+      .field-group {
+        margin-bottom: 12px;
+      }
+
+      .field-hint {
+        margin: 0 0 7px;
+        font-size: 11px;
+        color: #6b7280;
+      }
+
+      input[type="number"] {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        margin-bottom: 0;
+        border: 1px solid #cfd8e5;
+        border-radius: 7px;
+        font-size: 13px;
+      }
+
+      input[type="number"]:focus {
+        outline: 2px solid #93c5fd;
+        outline-offset: 1px;
+      }
+
+      button {
+        width: 100%;
+        padding: 9px;
+        cursor: pointer;
+        border: 0;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      button:hover {
+        background: #1d4ed8;
+      }
+
+      #status {
+        margin-top: 8px;
+        font-size: 12px;
+        min-height: 16px;
+        border-radius: 6px;
+        padding: 5px 7px;
+      }
+
+      #status.success {
+        color: #166534;
+        background: #ecfdf3;
+        border: 1px solid #bbf7d0;
+      }
+
+      #status.error {
+        color: #991b1b;
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>Long Chat Optimizer</h1>
+        <p class="subtitle">Keep long conversations smooth and responsive.</p>
+        <form id="settings-form">
+          <div class="toggle-row">
+            <input id="enabled" type="checkbox" />
+            <label for="enabled">Enable extension</label>
+          </div>
+
+          <div class="toggle-row">
+            <input id="deleteMode" type="checkbox" checked />
+            <label for="deleteMode">Delete mode (faster performance)</label>
+          </div>
+
+          <div class="field-group">
+            <label for="keepLast">Keep last visible sections</label>
+            <p class="field-hint">Older sections are hidden or removed automatically.</p>
+            <input id="keepLast" type="number" min="1" step="1" required />
+          </div>
+
+          <button type="submit">Save Settings</button>
+        </form>
+        <div id="status"></div>
+      </div>
+    </div>
+
+    <script src="../scripts/popup.js"></script>
+  </body>
+</html>
